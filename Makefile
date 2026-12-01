@@ -1,0 +1,44 @@
+# Compiler
+CXX = g++
+
+# Compiler flags
+CXXFLAGS = -std=c++20 -Wall -Wextra -Wpedantic
+
+# Include directories
+INCLUDES = -Iinclude -I/usr/include/eigen3
+
+# Directories
+SRC_DIR = src
+BUILD_DIR = core/build
+
+# Executable
+TARGET = $(BUILD_DIR)/flight_computer
+
+# Source and object files
+SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
+OBJECTS = $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
+
+# Default target
+all: $(TARGET)
+
+# Link executable
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET)
+
+# Compile source files
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
+
+# Run executable
+run: all
+	./$(TARGET)
+
+# Clean generated files
+clean:
+	rm -rf $(BUILD_DIR)/*
+
+# Header dependencies
+-include $(OBJECTS:.o=.d)
+
+.PHONY: all run clean

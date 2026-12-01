@@ -1,0 +1,13 @@
+build/
+cmake-build-*/
+*.o
+*.out
+*.exe
+__pycache__/
+.venv/
+*.pyc
+outputs/
+.vscode/
+.idea/
+*.log
+*.tmp
