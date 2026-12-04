@@ -1,0 +1,51 @@
+CompileFlags:
+  Compiler: /usr/bin/g++
+  CompilationDatabase: core/build
+  Add:
+    - -std=c++20
+    - -Iinclude
+    - -I/usr/include/eigen3
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wshadow
+    - -Wconversion
+
+Index:
+  Background: Build
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+  Includes:
+    IgnoreHeader:
+      - '.*Eigen/.*'
+
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+      - modernize-*
+      - clang-analyzer-*
+      - readability-*
+
+    Remove:
+      - modernize-use-trailing-return-type
+      - readability-magic-numbers
+      - readability-identifier-length
+      - readability-uppercase-literal-suffix
+
+Completion:
+  AllScopes: Yes
+  ArgumentLists: FullPlaceholders
+  HeaderInsertion: IWYU
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  TypeNameLimit: 40
+
+Hover:
+  ShowAKA: true

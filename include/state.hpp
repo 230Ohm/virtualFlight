@@ -1,19 +1,22 @@
 #include "timestamp.hpp"
-#include <Eigen/Dense>
+#include <Eigen/Core>
 
 namespace flight
 {
-    struct NavigationFrame // north east down (NED)
+    // North-East-Down (NED)
+    struct NavigationFrame
     {
         Eigen::Vector3d navFrame = Eigen::Vector3d::Zero();
     };
 
-    struct BodyFrame // forward-right-down 
+    // Forward-Right-Down (FRD)
+    struct BodyFrame
     {
         Eigen::Vector3d bodyFrame = Eigen::Vector3d::Zero();
     };
 
-    struct Attitude // radians
+    // Euler angles in radians
+    struct Attitude
     {
         double roll{0.0};
         double pitch{0.0};

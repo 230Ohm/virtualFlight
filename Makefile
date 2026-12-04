@@ -42,3 +42,8 @@ clean:
 -include $(OBJECTS:.o=.d)
 
 .PHONY: all run clean
+.PHONY: compile-db
+
+compile-db:
+	mkdir -p core/build
+	bear --output core/build/compile_commands.json -- $(MAKE) -B all

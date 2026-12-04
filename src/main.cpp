@@ -1,7 +1,7 @@
 #include <iostream>
-#include <math.hpp>
-#include <timestamp.hpp>
-#include <state.hpp>
+#include "../include/math.hpp"
+#include "../include/state.hpp"
+#include "../include/timestamp.hpp"
 
 int main()
 {

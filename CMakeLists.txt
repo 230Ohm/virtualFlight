@@ -9,6 +9,7 @@ project(
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(
     flight_computer
@@ -23,4 +24,5 @@ target_include_directories(
 
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 target_link_libraries(flight_computer PRIVATE Eigen3::Eigen)
+
 enable_testing()
