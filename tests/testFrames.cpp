@@ -1,8 +1,6 @@
-#include <iostream>
-#include <../include/state.hpp>
-#include <cassert> //used to be asset.h
+#include "../include/state.hpp"
+#include <cassert>
 
-//boost or assert ????? 
 int main()
 {
     flight::NavigationFrame frame;

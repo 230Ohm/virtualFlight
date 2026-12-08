@@ -13,6 +13,8 @@ BUILD_DIR = core/build
 
 # Executable
 TARGET = $(BUILD_DIR)/flight_computer
+TEST_TARGET = $(BUILD_DIR)/test_frames
+TEST_OBJECT = $(BUILD_DIR)/tests/testFrames.o
 
 # Source and object files
 SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
@@ -34,14 +36,24 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 run: all
 	./$(TARGET)
 
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
+$(TEST_TARGET): $(TEST_OBJECT)
+	$(CXX) $(TEST_OBJECT) -o $@
+
+$(TEST_OBJECT): tests/testFrames.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
+
 # Clean generated files
 clean:
 	rm -rf $(BUILD_DIR)/*
 
 # Header dependencies
--include $(OBJECTS:.o=.d)
+-include $(OBJECTS:.o=.d) $(TEST_OBJECT:.o=.d)
 
-.PHONY: all run clean
+.PHONY: all run test clean
 .PHONY: compile-db
 
 compile-db:

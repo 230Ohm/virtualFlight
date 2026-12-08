@@ -3,13 +3,8 @@
 
 namespace flight
 {   
-    /* 
-    * +x is north which would be ahead of us, -x will be behind us thus being south
-    * +y will be east which will be to the right, -y will be west which will be to the left 
-    * +z will be down towards the earth, -z will be towrads the sky/space (up)
-    */
-
-    // North-East-Down (NED)
+    // Local North-East-Down (NED) axes:
+    // +x north, +y east, +z down.
     struct NavigationFrame
     {
         Eigen::Vector3d navFrame = Eigen::Vector3d::Zero();
