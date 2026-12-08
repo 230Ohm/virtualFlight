@@ -14,7 +14,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(
     flight_computer
     src/main.cpp
-    tests/test_frames.cpp
+    tests/testFrames.cpp
 )
 
 target_include_directories(
