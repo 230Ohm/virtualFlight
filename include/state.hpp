@@ -1,8 +1,8 @@
-#ifndef VIRTUALFLIGHT_STATE_HPP
-#define VIRTUALFLIGHT_STATE_HPP
-
 #include "timestamp.hpp"
 #include <Eigen/Core>
+
+#ifndef VIRTUALFLIGHT_STATE_HPP
+#define VIRTUALFLIGHT_STATE_HPP
 
 namespace flight
 {
@@ -22,9 +22,9 @@ namespace flight
     // Euler angles in radians
     struct Attitude
     {
-        double roll{0.0};
-        double pitch{0.0};
-        double yaw{0.0};
+        double roll{0.0};  // Positive about forward X lowers the right wing.
+        double pitch{0.0}; // Positive about right Y raises the nose.
+        double yaw{0.0};   // Positive about down Z turns the nose right.
     };
 } // namespace flight
 
