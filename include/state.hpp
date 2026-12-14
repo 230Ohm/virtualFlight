@@ -1,3 +1,6 @@
+#ifndef VIRTUALFLIGHT_STATE_HPP
+#define VIRTUALFLIGHT_STATE_HPP
+
 #include "timestamp.hpp"
 #include <Eigen/Core>
 
@@ -24,3 +27,5 @@ namespace flight
         double yaw{0.0};
     };
 }
+
+#endif // VIRTUALFLIGHT_STATE_HPP
