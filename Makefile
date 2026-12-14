@@ -13,12 +13,13 @@ BUILD_DIR = core/build
 
 # Executable
 TARGET = $(BUILD_DIR)/flight_computer
-TEST_TARGET = $(BUILD_DIR)/test_frames
-TEST_OBJECT = $(BUILD_DIR)/tests/testFrames.o
 
 # Source and object files
 SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
 OBJECTS = $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
+TEST_SOURCES := $(wildcard tests/test*.cpp)
+TEST_BINS := $(patsubst tests/%.cpp,$(BUILD_DIR)/tests/%,$(TEST_SOURCES))
+SHARED_OBJECTS := $(filter-out $(BUILD_DIR)/main.o,$(OBJECTS))
 
 # Default target
 all: $(TARGET)
@@ -36,22 +37,22 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 run: all
 	./$(TARGET)
 
-test: $(TEST_TARGET)
-	./$(TEST_TARGET)
+test: $(TEST_BINS)
+	@set -e; for binary in $(TEST_BINS); do \
+		echo "Running $$binary"; \
+		"$$binary"; \
+	done
 
-$(TEST_TARGET): $(TEST_OBJECT)
-	$(CXX) $(TEST_OBJECT) -o $@
-
-$(TEST_OBJECT): tests/testFrames.cpp
+$(TEST_BINS): $(BUILD_DIR)/tests/%: tests/%.cpp $(SHARED_OBJECTS)
 	mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -MF $@.d -MT $@ $< $(SHARED_OBJECTS) -o $@
 
 # Clean generated files
 clean:
 	rm -rf $(BUILD_DIR)/*
 
 # Header dependencies
--include $(OBJECTS:.o=.d) $(TEST_OBJECT:.o=.d)
+-include $(OBJECTS:.o=.d) $(addsuffix .d,$(TEST_BINS))
 
 .PHONY: all run test clean
 .PHONY: compile-db

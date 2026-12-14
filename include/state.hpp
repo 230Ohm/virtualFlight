@@ -1,8 +1,8 @@
-#ifndef VIRTUALFLIGHT_STATE_HPP
-#define VIRTUALFLIGHT_STATE_HPP
-
 #include "timestamp.hpp"
 #include <Eigen/Core>
+
+#ifndef VIRTUALFLIGHT_STATE_HPP
+#define VIRTUALFLIGHT_STATE_HPP
 
 namespace flight
 {

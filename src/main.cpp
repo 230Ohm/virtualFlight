@@ -18,5 +18,12 @@ int main()
 
     std::cout << "Body Frame:\n" << body.bodyFrame << "\n\n";
 
+    flight::Attitude attitude;
+    attitude.yaw = flight::degreesToRadians(90.0);
+
+    std::cout << "Roll (rad): " << attitude.roll << '\n'
+              << "Pitch (rad): " << attitude.pitch << '\n'
+              << "Yaw (rad): " << attitude.yaw << '\n';
+
     return 0;
 }
