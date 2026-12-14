@@ -5,7 +5,7 @@
 #include <Eigen/Core>
 
 namespace flight
-{   
+{
     // Local North-East-Down (NED) axes:
     // +x north, +y east, +z down.
     struct NavigationFrame
@@ -26,6 +26,6 @@ namespace flight
         double pitch{0.0};
         double yaw{0.0};
     };
-}
+} // namespace flight
 
 #endif // VIRTUALFLIGHT_STATE_HPP
