@@ -27,6 +27,12 @@ jobs:
 
       - name: Build and run tests
         run: make test CXXFLAGS="-std=c++20 -Wall -Wextra -Wpedantic -Werror"
+        
+      - name: Build and test with CMake
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure --no-tests=error
 
       - name: Check that each header can be included twice
         run: |
