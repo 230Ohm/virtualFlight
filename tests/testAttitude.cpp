@@ -24,6 +24,6 @@ int main()
     // Check zero, a positive quarter-turn, and a negative half-turn.
     constexpr double tolerance = 1e-12;
     assert(flight::degreesToRadians(0.0) == 0.0);
-    assert(std::abs(flight::degreesToRadians(90.0) - std::numbers::pi / 2.0) < tolerance);
+    assert(std::abs(flight::degreesToRadians(90.0) - (std::numbers::pi / 2.0)) < tolerance);
     assert(std::abs(flight::degreesToRadians(-180.0) - (-std::numbers::pi)) < tolerance);
 }

@@ -8,6 +8,7 @@
   - [3. Vector Representation](#3-vector-representation)
   - [4. Postion and Velocity conventions](#4-postion-and-velocity-conventions)
   - [MATH-002 — Forward–Right–Down aircraft body frame](#math-002--forwardrightdown-aircraft-body-frame)
+  - [MATH-003 — Euler angles](#math-003--euler-angles)
 
 ## Objective  for MATH-001
     Implement the North-East-Down (NED) navigation reference frame.
@@ -68,3 +69,19 @@ motion using different axes.
 FRD is right-handed. If I point my right index finger forward and my middle
 finger toward the right wing, my thumb points toward the belly.
 That gives me Forward × Right = Down.
+
+## MATH-003 — Euler angles
+
+`flight::Attitude` stores roll, pitch, and yaw in radians. To picture each
+positive rotation, I start with the aircraft level and point my right thumb
+along the positive axis. My fingers curl in the direction of rotation.
+
+| Angle | My thumb points | Positive rotation |
+| --- | --- | --- |
+| Roll | Forward through the nose (+X) | The right wing moves down. |
+| Pitch | Out toward the right wing (+Y) | The nose moves up. |
+| Yaw | Down through the belly (+Z) | The nose turns right. |
+
+When the aircraft is level and points north, its (roll, pitch, yaw) is
+(0, 0, 0). If it turns 90° right and finishes level facing east, its attitude
+is (0, 0, π/2) radians. This is why the example prints a yaw of 1.5708 radians.
