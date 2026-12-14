@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libeigen3-dev clang-tidy-18 clang-format-18
+
+      - name: Build with compiler warnings as errors # this may change in future
+        run: make all CXXFLAGS="-std=c++20 -Wall -Wextra -Wpedantic -Werror"
+
+      - name: Build and run tests
+        run: make test CXXFLAGS="-std=c++20 -Wall -Wextra -Wpedantic -Werror"
+
+      - name: Check that each header can be included twice
+        run: |
+          for header in include/*.hpp; do
+            echo "Checking $header"
+            g++ -std=c++20 -Iinclude -isystem /usr/include/eigen3 \
+              -include "$header" -include "$header" \
+              -x c++ -fsyntax-only /dev/null
+          done
+      
+      - name: Bug check
+        run: |
+          clang-tidy-18 src/*.cpp tests/*.cpp \
+            --checks='-*,clang-analyzer-*,bugprone-*' \
+            --warnings-as-errors='*' \
+            --header-filter='.*include/.*' \
+            -- -std=c++20 -Iinclude -isystem /usr/include/eigen3
+
+      - name: format check
+        run: |
+          clang-format-18 --dry-run --Werror \
+            src/*.cpp include/*.hpp tests/*.cpp
