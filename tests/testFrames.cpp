@@ -14,8 +14,8 @@ int main()
     assert(body.bodyFrame.isZero(0.0));
 
     const Eigen::Vector3d forward = Eigen::Vector3d::UnitX();
-    const Eigen::Vector3d right   = Eigen::Vector3d::UnitY();
-    const Eigen::Vector3d down    = Eigen::Vector3d::UnitZ();
+    const Eigen::Vector3d right = Eigen::Vector3d::UnitY();
+    const Eigen::Vector3d down = Eigen::Vector3d::UnitZ();
 
     assert(forward.cross(right).isApprox(down));
 }
