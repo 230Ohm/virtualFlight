@@ -1,11 +1,13 @@
-# Concepts covered in MATH-001
-- [Concepts covered in MATH-001](#concepts-covered-in-math-001)
+# Concepts covered
+
+- [Concepts covered](#concepts-covered)
   - [Objective  for MATH-001](#objective--for-math-001)
   - [1. Three dimensional cartesian](#1-three-dimensional-cartesian)
     - [1.1 Math notes — Finding a position in NED](#11-math-notes--finding-a-position-in-ned)
   - [2. Right handed coordinate system](#2-right-handed-coordinate-system)
   - [3. Vector Representation](#3-vector-representation)
   - [4. Postion and Velocity conventions](#4-postion-and-velocity-conventions)
+  - [MATH-002 — Forward–Right–Down aircraft body frame](#math-002--forwardrightdown-aircraft-body-frame)
 
 ## Objective  for MATH-001
     Implement the North-East-Down (NED) navigation reference frame.
@@ -49,3 +51,20 @@ If the drone starts descending straight down at 1 m/s, its velocity becomes (0, 
 I may make positive Z be up and negative Z be down later on 
 
 We covered these concepts in class and include them here to meet the project’s documentation requirements.
+
+## MATH-002 — Forward–Right–Down aircraft body frame
+
+I picture the body frame as three arrows attached to the aircraft. Positive X
+points forward through the nose, positive Y points toward the right wing, and
+positive Z points down through the belly. When the aircraft banks, its body-down
+arrow tilts with it. The down axis in the local NED frame still points toward
+the ground.
+
+I write a body vector in the order (forward, right, down). If the aircraft
+is level and flying straight ahead at 10 m/s while heading east, its velocity
+is (10, 0, 0) m/s in FRD and (0, 10, 0) m/s in NED. Both describe the same
+motion using different axes.
+
+FRD is right-handed. If I point my right index finger forward and my middle
+finger toward the right wing, my thumb points toward the belly.
+That gives me Forward × Right = Down.
